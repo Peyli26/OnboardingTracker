@@ -1,234 +1,141 @@
-<p align="center">
-    <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_dark.svg">
-        <source media="(prefers-color-scheme: light)" srcset="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg">
-        <img src="https://www.yiiframework.com/image/design/logo/yii3_full_for_light.svg" alt="Yii Framework" height="100">
-    </picture>
-    <h1 align="center">Yii 2 Basic Project Template</h1>
-    <br>
-</p>
+# OnboardingTracker
 
-Yii 2 Basic Project Template is a skeleton [Yii 2](https://www.yiiframework.com/) application best for
-rapidly creating small projects.
+**OnboardingTracker** — веб-приложение для хранения и отслеживания прогресса сотрудников при прохождении обучающих материалов предприятия.
 
-The template contains the basic features including user login/logout and a contact page.
-It includes all commonly used configurations that would allow you to focus on adding new
-features to your application.
+## Технологии разработки:
+- Язык программирования: PHP.
+- Веб-фреймворк: Yii2.
+- СУБД: MySQL.
+- Инструмент управления базой данных: phpMyAdmin.
+- Локальная среда разработки: Laragon.
 
-[![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-app-basic.svg?style=for-the-badge&label=Stable&logo=packagist)](https://packagist.org/packages/yiisoft/yii2-app-basic)
-[![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-app-basic.svg?style=for-the-badge&label=Downloads)](https://packagist.org/packages/yiisoft/yii2-app-basic)
-[![build](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-basic/build.yml?style=for-the-badge&logo=github&label=Build)](https://github.com/yiisoft/yii2-app-basic/actions?query=workflow%3Abuild)
-[![codecov](https://img.shields.io/codecov/c/github/yiisoft/yii2-app-basic.svg?style=for-the-badge&logo=codecov&logoColor=white&label=Codecov)](https://codecov.io/gh/yiisoft/yii2-app-basic)
-[![Static Analysis](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-basic/static.yml?style=for-the-badge&label=Static)](https://github.com/yiisoft/yii2-app-basic/actions/workflows/static.yml)
+## 1. Установка и запуск проекта
 
-<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="docs/images/home-light.png">
-    <img src="docs/images/home-light.png" alt="Web Application Basic">
-</picture>
+Для запуска веб-приложения на локальном сервере потребуется установить [Laragon](https://laragon.org/download), в состав которого входит среда для работы с PHP и MySQL.
 
-## Docker
+### Шаг 1. Установка phpMyAdmin
 
-[![Apache](https://img.shields.io/github/actions/workflow/status/yiisoft/yii2-app-basic/docker.yml?style=for-the-badge&logo=apache&label=Apache)](https://github.com/yiisoft/yii2-app-basic/actions/workflows/docker.yml)
+1. Запустите Laragon.
+2. Нажмите правой кнопкой мыши на значок Laragon.
+3. Перейдите в раздел **Инструменты → Quick add → phpMyAdmin**. После установки phpMyAdmin откроется автоматически.
 
-DIRECTORY STRUCTURE
--------------------
+Если при открытии phpMyAdmin появляется ошибка подключения к базе данных, в окне Laragon нажмите **«Запустить всё»**. Если службы уже запущены, нажмите **«Остановить»**, а затем **«Запустить всё»**.
 
-      assets/             contains assets definition
-      commands/           contains console commands (controllers)
-      config/             contains application configurations
-      controllers/        contains Web controller classes
-      mail/               contains view files for e-mails
-      models/             contains model classes
-      runtime/            contains files generated during runtime
-      tests/              contains various tests for the basic application
-      vendor/             contains dependent 3rd-party packages
-      views/              contains view files for the Web application
-      web/                contains the entry script and Web resources
+Для последующего открытия phpMyAdmin используйте кнопку **«База данных»** в главном окне Laragon.
 
-REQUIREMENTS
-------------
+### Данные для входа в phpMyAdmin
 
-The minimum requirement by this project template that your Web server supports PHP 8.2.
+**Пользователь:** `root`
 
-INSTALLATION
-------------
+### Шаг 2. Создание базы данных
 
-> [!IMPORTANT]
-> - The minimum required [PHP](https://www.php.net/) version of Yii is PHP `8.2`.
+1. Перейдите в phpMyAdmin во вкладку **«Базы данных»**.
+2. Создайте новую базу данных с названием `onboardingtracker` и кодировкой `utf8mb4_0900_ai_ci`.
 
-## Install via Composer
+### Шаг 3. Размещение проекта
 
-If you do not have [Composer](https://getcomposer.org/), you may install it by following the instructions
-at [getcomposer.org](https://getcomposer.org/doc/00-intro.md#installation-nix).
+1. Скачайте архив с проектом.
+2. Распакуйте его в папку `www`, расположенную в директории установленного Laragon.
 
-You can then install this project template using the following command:
+   Путь к папке можно открыть с помощью кнопки **«Корневая папка»** в окне Laragon.
 
-~~~
-composer create-project --prefer-dist yiisoft/yii2-app-basic basic
-~~~
+3. После распаковки откройте Laragon и нажмите кнопку **«Терминал»**.
+4. Перейдите в директорию проекта:
 
-Now you should be able to access the application through the following URL, assuming `basic` is the directory
-directly under the Web root.
-
-~~~
-http://localhost/basic/web/
-~~~
-
-## Install from an Archive File
-
-Extract the archive file downloaded from [yiiframework.com](https://www.yiiframework.com/download/) to
-a directory named `basic` that is directly under the Web root.
-
-Set cookie validation key in `config/web.php` file to some random secret string:
-
-```php
-'request' => [
-    // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
-    'cookieValidationKey' => '<secret random string goes here>',
-],
+```bash
+cd OnboardingTracker
 ```
 
-You can then access the application through the following URL:
+Вместо `OnboardingTracker` должно быть название папки, в которой находится приложение.
 
-~~~
-http://localhost/basic/web/
-~~~
+### Шаг 4. Настройка базы данных и миграции
 
-## Install with Docker
+В терминале выполните команду:
 
-Update your vendor packages
-
-    docker-compose run --rm php composer update --prefer-dist
-    
-Run the installation triggers (creating cookie validation code)
-
-    docker-compose run --rm php composer install    
-    
-Start the container
-
-    docker-compose up -d
-    
-You can then access the application through the following URL:
-
-    http://127.0.0.1:8000
-
-Run tests inside the container
-
-    docker compose exec -T php vendor/bin/codecept build
-    docker compose exec -T php vendor/bin/codecept run
-
-**NOTES:** 
-- Minimum required Docker engine version `17.04` for development (see [Performance tuning for volume mounts](https://docs.docker.com/docker-for-mac/osxfs-caching/))
-- The default configuration uses a host-volume in your home directory `~/.composer-docker/cache` for Composer caches
-
-
-CONFIGURATION
--------------
-
-## Database
-
-Edit the file `config/db.php` with real data, for example:
-
-```php
-return [
-    'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=localhost;dbname=yii2basic',
-    'username' => 'root',
-    'password' => '1234',
-    'charset' => 'utf8',
-];
+```bash
+php yii migrate
 ```
 
-**NOTES:**
-- Yii won't create the database for you, this has to be done manually before you can access it.
-- Check and edit the other files in the `config/` directory to customize your application as required.
-- Refer to the README in the `tests` directory for information specific to basic application tests.
+Если появится запрос на подтверждение выполнения миграций, введите `y`.
 
-TESTING
--------
+Миграции создадут необходимые таблицы и структуру базы данных для работы приложения.
 
-Tests are located in `tests` directory. They are developed with [Codeception PHP Testing Framework](https://codeception.com/).
-By default, there are 3 test suites:
+### Шаг 5. Запуск приложения
 
-- `unit`
-- `functional`
-- `acceptance`
+Для запуска локального сервера выполните команду:
 
-Tests can be executed by running
-
-```
-vendor/bin/codecept run --env php-builtin
+```bash
+php yii serve
 ```
 
-The command above will execute unit and functional tests. Unit tests are testing the system components, while functional
-tests are for testing user interaction.
+После запуска приложение будет доступно в браузере по адресу:
 
+**http://localhost:8080/**
 
-## Acceptance tests
+## 2. Авторизация и регистрация
 
-The `acceptance` suite is configured in `tests/Acceptance.suite.yml`.
+Для входа в существующую учётную запись используйте вкладку **«Авторизация»**, можно использовать существующие учётные записи:
 
-### Acceptance tests (PhpBrowser)
+### Учётная запись администратора
 
-By default, acceptance tests use the `PhpBrowser` module and run against the built-in PHP web server started via the
-`php-builtin` environment.
+**Email:** `admin@admin.com`
+**Пароль:** `admin`
 
-```
-# run all tests with built-in web server
-composer tests
+### Учётная запись сотрудника
 
-# run acceptance tests only
-vendor/bin/codecept run Acceptance --env php-builtin
-```
+**Email:** `user@admin.com`
+**Пароль:** `user`
 
-### Acceptance tests (WebDriver + Selenium)
+Для создания новой учётной записи перейдите во вкладку **«Регистрация»** и заполните необходимые поля.
 
-To run acceptance tests in a real browser, switch the `acceptance` suite to use the `WebDriver` module.
-`tests/Acceptance.suite.yml` contains an example WebDriver configuration (commented).
+При нажатии на название приложения пользователь перенаправляется в свой профиль. Если пользователь не авторизован, приложение перенаправит его на страницу авторизации.
 
-1. Download and start [Selenium Server](https://www.selenium.dev/downloads/).
-2. Install the corresponding browser driver (for example. [GeckoDriver](https://github.com/mozilla/geckodriver/releases) or
-   [ChromeDriver](https://googlechromelabs.github.io/chrome-for-testing/)).
-3. Update `tests/Acceptance.suite.yml` to enable `WebDriver` and disable `PhpBrowser`.
-4. Run:
+## 3. Возможности приложения
 
-```
-vendor/bin/codecept run Acceptance --env php-builtin
-```
+Функциональность приложения зависит от роли авторизованного пользователя.
 
-## Code coverage support
+### Сотрудник
 
-Code coverage is configured in `codeception.yml`. You can run your tests and collect coverage with the following command:
+Сотруднику доступно:
 
-```
-#collect coverage for all tests
-vendor/bin/codecept run --coverage --coverage-html --coverage-xml --env php-builtin
+- Просмотр собственного прогресса прохождения модулей.
+- Просмотр обучающих модулей.
+- Отметка модулей как пройденных.
+- Фильтрация модулей по категориям.
+- Фильтрация модулей по статусу прохождения:
+  - Все модули.
+  - Пройденные.
+  - Непройденные.
 
-#collect coverage only for unit tests
-vendor/bin/codecept run Unit --coverage --coverage-html --coverage-xml --env php-builtin
+### Администратор
 
-#collect coverage for unit and functional tests
-vendor/bin/codecept run Functional,Unit --coverage --coverage-html --coverage-xml --env php-builtin
-```
+Администратору доступны все возможности сотрудника, а также дополнительные функции управления:
 
-You can see code coverage output under the `tests/Support/output` directory.
+**Управление модулями (вкладка «Модули»):**
+- Добавление новых модулей.
+- Просмотр списка модулей.
+- Редактирование существующих модулей.
+- Удаление модулей.
+- Поиск и фильтрация модулей по категориям.
 
-## Documentation
+**Управление категориями (вкладка «Категории»):**
+- Добавление новых категорий.
+- Редактирование существующих категорий.
+- Удаление категорий.
+- Просмотр списка категорий.
 
-- [Internals](docs/internals.md)
+**Управление пользователями (вкладка «Пользователи»):**
+- Просмотр списка зарегистрированных пользователей.
+- Просмотр профилей пользователей.
+- Просмотр прогресса прохождения обучающих модулей.
+- Изменение данных пользователей.
+- Удаление пользователей.
+- Изменение статуса прохождения модулей других пользователей на пройденный или непройденный.
 
-## Support the project
+## 4. Ограничения функций
 
-[![Open Collective](https://img.shields.io/badge/Open%20Collective-sponsor-7eadf1?style=for-the-badge&logo=open%20collective&logoColor=7eadf1&labelColor=555555)](https://opencollective.com/yiisoft)
+В приложении предусмотрены следующие ограничения:
 
-## Follow updates
-
-[![Official website](https://img.shields.io/badge/Powered_by-Yii_Framework-green.svg?style=for-the-badge&logo=yii)](https://www.yiiframework.com/)
-[![Follow on X](https://img.shields.io/badge/-Follow%20on%20X-1DA1F2.svg?style=for-the-badge&logo=x&logoColor=white&labelColor=000000)](https://x.com/yiiframework)
-[![Telegram](https://img.shields.io/badge/telegram-join-1DA1F2?style=for-the-badge&logo=telegram)](https://t.me/yii_framework_in_english)
-[![Slack](https://img.shields.io/badge/slack-join-1DA1F2?style=for-the-badge&logo=slack)](https://yiiframework.com/go/slack)
-
-## License
-
-[![License](https://img.shields.io/badge/License-BSD--3--Clause-brightgreen.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=555555)](LICENSE.md)
+- Пользователи с ролью сотрудника не имеют доступа к страницам административной панели.
+- Удаление пользователей с ролью администратора запрещено.
+- Редактирование данных главного администратора (пользователя с `id = 1`) запрещено.
