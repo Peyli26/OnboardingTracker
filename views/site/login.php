@@ -15,7 +15,8 @@ HTML;
 $labelOptions = ['class' => 'form-label card-title'];
 ?>
 <div class="mb-3">
-    <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
+    <h1 class="mb-0"><?= Html::encode($this->title) ?></h1>
+    <?= Html::a(Yii::t('app', 'Перейти на страницу регистрации'), ['register'], ['class' => 'text-decoration-none  admin-panel px-0']) ?>
 </div>
 
 <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>

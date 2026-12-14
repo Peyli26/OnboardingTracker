@@ -1,12 +1,13 @@
 <?php
 
-use yii\helpers\Html;
-use yii\widgets\ActiveForm;
+use yii\bootstrap5\ActiveForm;
+use yii\bootstrap5\Html;
 
 /** @var yii\web\View $this */
 /** @var app\models\modules $model */
 
-$this->title = Yii::t('app', 'Изменение модуля');
+$this->title = Yii::t('app', 'Изменение пользователя');
+$labelOptions = ['class' => 'form-label card-title'];
 ?>
 <div class="modules-update">
 
@@ -14,14 +15,20 @@ $this->title = Yii::t('app', 'Изменение модуля');
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
+    <div class="mb-3">
+        <?= $form->field($model, 'name')->textInput(['maxlength' => true])->label('ФИО', $labelOptions) ?>
+    </div>
 
-    <?= $form->field($model, 'email')->textInput(['maxlength' => true]) ?>
+    <div class="mb-3">
+        <?= $form->field($model, 'email')->textInput(['maxlength' => true])->label('Email', $labelOptions) ?>
+    </div>
 
-    <?= $form->field($model, 'role')->dropDownList([
-        'admin' => 'Администраор',
-        'user' => 'Сотрудник']) ?>
-
+    <div class="mb-3">
+        <?= $form->field($model, 'role')->dropDownList([
+            'admin' => 'Администраор',
+            'user' => 'Сотрудник'])
+            ->label('Роль', $labelOptions) ?>
+    </div>
 
     <div class="form-group mt-3">
         <?= Html::submitButton(Yii::t('app', 'Сохранить модуль'), ['class' => 'btn btn-module']) ?>

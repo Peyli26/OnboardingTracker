@@ -125,11 +125,13 @@ class UserController extends Controller
         if ($this->request->isPost && $model->load($this->request->post())) {
             if ($model->id == 1) {
                 Yii::$app->session->setFlash('error', 'Изменить данные главного админа нельзя.');
-                return $this->redirect(['index']);
             }
-            $model->save();
-            Yii::$app->session->setFlash('success', 'Данные пользователя изменены.');
-            return $this->redirect(['view', 'id' => $model->id]);
+            if ($model->save()) {
+                Yii::$app->session->setFlash('success', 'Данные пользователя изменены.');
+                return $this->redirect(['view', 'id' => $model->id]);
+            }else{
+                Yii::$app->session->setFlash('error', 'Ошибка изменения данных.');
+            }
         }
 
         return $this->render('/admin/user/update', [

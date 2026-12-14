@@ -12,7 +12,6 @@ use yii\helpers\ArrayHelper;
 
 $this->title = 'Профиль';
 
-
 $this->registerJs(<<<JS
 const filterButtons = document.querySelectorAll('[data-filter]');
 const modules = document.querySelectorAll('.module-item');

@@ -17,6 +17,14 @@ $this->title = Yii::t('app', 'Пользователи');
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
+
+        'tableOptions' => [
+            'class' => 'table table-striped table-bordered align-middle',
+        ],
+        'options' => [
+            'class' => 'table-responsive',
+        ],
+
         'columns' => [
 //            ['class' => 'yii\grid\SerialColumn'],
 

@@ -10,7 +10,7 @@ use yii\helpers\Html;
 <footer id="footer" class="mt-auto py-3">
     <div class="container">
         <div class="row text-body-secondary">
-            <div class="col-md-6 text-center text-md-start"><?= Html::encode(Yii::$app->name) ?> &copy; <?= date('Y') ?></div>
+            <div class="col-md-6 text-center text-md-start">Onboarding Tracker &copy; <?= date('Y') ?></div>
         </div>
     </div>
 </footer>

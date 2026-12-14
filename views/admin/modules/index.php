@@ -33,24 +33,43 @@ $categories = ArrayHelper::map(
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
-//        'filterModel' => $searchModel,
+
+        'tableOptions' => [
+            'class' => 'table table-striped table-bordered align-middle',
+        ],
+        'options' => [
+            'class' => 'table-responsive',
+        ],
+
         'columns' => [
-//            ['class' => 'yii\grid\SerialColumn'],
-
-
-            ['attribute' => 'id', 'headerOptions' => ['style' => 'width: 0px;']],
-            'title',
-            ['attribute' => 'category_id', 'value' => 'category.name'],
-//            'category_id',
-            'description',
-            'created_at',
-            //'updated_at',
+            [
+                'attribute' => 'id',
+                'headerOptions' => ['style' => 'width: 50px;'],
+                'contentOptions' => ['class' => 'text-nowrap'],
+            ],
+            [
+                'attribute' => 'title',
+                'contentOptions' => [ 'style' => 'min-width: 150px; max-width: 200px; white-space: normal;',],
+            ],
+            [
+                'attribute' => 'category_id',
+                'value' => 'category.name',
+            ],
+            [
+                'attribute' => 'description',
+                'contentOptions' => [
+                    'style' => 'min-width: 200px; max-width: 300px; white-space: normal;',
+                ],
+            ],
+            [
+                'attribute' => 'created_at',
+                'contentOptions' => [ 'style' => 'min-width: 100px; max-width: 100px; white-space: normal;',],
+            ],
             [
                 'class' => ActionColumn::className(),
-
                 'urlCreator' => function ($action, modules $model, $key, $index, $column) {
                     return Url::toRoute([$action, 'id' => $model->id]);
-                }
+                },
             ],
         ],
     ]); ?>

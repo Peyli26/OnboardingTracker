@@ -1,12 +1,13 @@
 <?php
 
-use yii\helpers\Html;
-use yii\widgets\ActiveForm;
+use yii\bootstrap5\ActiveForm;
+use yii\bootstrap5\Html;
 
 /** @var yii\web\View $this */
 /** @var app\models\categories $model */
 
 $this->title = Yii::t('app', 'Новая категория');
+$labelOptions = ['class' => 'form-label card-title'];
 ?>
 <div class="categories-create">
 
@@ -14,7 +15,7 @@ $this->title = Yii::t('app', 'Новая категория');
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
+    <?= $form->field($model, 'name')->textInput(['maxlength' => true])->label('Название', $labelOptions) ?>
 
     <div class="form-group mt-3">
         <?= Html::submitButton(Yii::t('app', 'Создать'), ['class' => 'btn btn-module']) ?>

@@ -85,6 +85,43 @@ h1, .card-title, .admin-panel, strong, .completed-filter button {
     margin-bottom: 0;
 }
 
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+    min-width: 650px;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+/*Отдельно для таблицы категорий*/
+.category-table {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.category-table table {
+    width: auto;
+    min-width: 100%;
+}
+
+.category-table th,
+.category-table td {
+    padding: 8px 12px;
+}
+
+.category-table .category-name {
+    min-width: 150px;
+    max-width: 250px;
+    white-space: normal;
+}
+
 .btn-module,
 .module-completed-text {
     display: flex;
@@ -313,12 +350,12 @@ a.desc:after {
 
 /* dark mode login card */
 [data-bs-theme="dark"] .login-split-card {
-    background-color: var(--bs-body-bg);
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 4px 24px rgba(0, 0, 0, .4);
+    /*background-color: var(--bs-body-bg);*/
+    /*box-shadow: 0 0 0 1px var(--bs-border-color), 0 4px 24px rgba(0, 0, 0, .4);*/
 }
 
 [data-bs-theme="dark"] .login-mobile-logo {
-    filter: invert(1);
+    /*filter: invert(1);*/
 }
 
 /* contact form textarea height */
@@ -328,14 +365,14 @@ a.desc:after {
 
 /* captcha: blend with card background */
 .site-contact img[src*="captcha"] {
-    border-radius: var(--bs-border-radius);
-    mix-blend-mode: multiply;
+    /*border-radius: var(--bs-border-radius);*/
+    /*mix-blend-mode: multiply;*/
 }
 
 /* dark mode: invert captcha for visibility on dark background */
 [data-bs-theme="dark"] .site-contact img[src*="captcha"] {
-    mix-blend-mode: screen;
-    filter: invert(1) hue-rotate(180deg);
+    /*mix-blend-mode: screen;*/
+    /*filter: invert(1) hue-rotate(180deg);*/
 }
 
 /* centered page layout */

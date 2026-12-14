@@ -8,13 +8,13 @@ declare(strict_types=1);
 use app\widgets\Alert;
 use yii\bootstrap5\Breadcrumbs;
 use yii\helpers\Html;
-use yii\widgets\Menu;
+
 
 $this->render('_head');
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100">
+<html lang="russian" class="h-100" data-bs-theme="light" style="color-scheme: light;">
 <head>
     <?php $this->head() ?>
     <title><?= Html::encode($this->title) ?></title>

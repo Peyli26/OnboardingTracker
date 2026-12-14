@@ -23,17 +23,32 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
-//        'filterModel' => $searchModel,
-        'columns' => [
-//            ['class' => 'yii\grid\SerialColumn'],
 
-            ['attribute' => 'id', 'headerOptions' => ['style' => 'width: 0px;']],
-            'name',
+        'tableOptions' => [
+            'class' => 'table table-striped table-bordered align-middle mb-0',
+        ],
+
+        'options' => [
+            'class' => 'table-responsive category-table',
+        ],
+
+        'columns' => [
+            [
+                'attribute' => 'id',
+                'headerOptions' => ['style' => 'width: 50px;'],
+                'contentOptions' => ['class' => 'text-nowrap'],
+            ],
+            [
+                'attribute' => 'name',
+                'contentOptions' => ['class' => 'category-name'],
+            ],
             [
                 'class' => ActionColumn::className(),
+                'headerOptions' => ['style' => 'width: 110px;'],
+                'contentOptions' => ['class' => 'text-nowrap'],
                 'urlCreator' => function ($action, categories $model, $key, $index, $column) {
                     return Url::toRoute([$action, 'id' => $model->id]);
-                }
+                },
             ],
         ],
     ]); ?>

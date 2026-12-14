@@ -54,7 +54,7 @@ $items = [
 <header class="mt-3">
     <div class="container-fluid px-2">
         <?php NavBar::begin([
-            'brandLabel' => Yii::$app->name,
+            'brandLabel' => 'Onboarding Tracker',
             'brandUrl' => ['/site/profile'],
             'options' => [
                 'class' => 'fw-bolder navbar navbar-expand-lg header-bg rounded-3 shadow-sm px-3',

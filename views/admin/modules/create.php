@@ -1,12 +1,13 @@
 <?php
 
-use yii\helpers\Html;
-use yii\widgets\ActiveForm;
+use yii\bootstrap5\ActiveForm;
+use yii\bootstrap5\Html;
 
 /** @var yii\web\View $this */
 /** @var app\models\modules $model */
 
 $this->title = Yii::t('app', 'Новый модуль');
+$labelOptions = ['class' => 'form-label card-title'];
 ?>
 <div class="modules-create">
 
@@ -14,11 +15,17 @@ $this->title = Yii::t('app', 'Новый модуль');
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+    <div class="mb-3">
+        <?= $form->field($model, 'title')->textInput(['maxlength' => true])->label('Название модуля', $labelOptions) ?>
+    </div>
 
-    <?= $form->field($model, 'category_id')->dropDownList($categories) ?>
+    <div class="mb-3">
+        <?= $form->field($model, 'category_id')->dropDownList($categories)->label('Категория', $labelOptions) ?>
+    </div>
 
-    <?= $form->field($model, 'description')->textarea(['rows' => 4]) ?>
+    <div class="mb-3">
+        <?= $form->field($model, 'description')->textarea(['rows' => 4])->label('Описание', $labelOptions) ?>
+    </div>
 
     <div class="form-group mt-3">
         <?= Html::submitButton(Yii::t('app', 'Создать модуль'), ['class' => 'btn btn-module']) ?>

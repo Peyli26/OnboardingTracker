@@ -15,7 +15,15 @@ HTML;
 $labelOptions = ['class' => 'form-label card-title'];
 ?>
 <div class="mb-3">
-    <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
+    <h1 class="mb-0"><?= Html::encode($this->title) ?></h1>
+    <?= Html::a(Yii::t('app', 'Перейти на страницу авторизации'), ['login'], ['class' => 'text-decoration-none admin-panel px-0']) ?>
+</div>
+
+<div class="mb-3">
+    <p class="mb-0"><strong>Требования к полям:</strong></p>
+    <p class="mb-0"><strong>ФИО:</strong> только кириллица, пробелы и дефисы. Не более 60 символов.</p>
+    <p class="mb-0"><strong>Email:</strong> действительная почта. Не более 50 символов.</p>
+    <p class="mb-0"><strong>Пароль:</strong> только латиница, цифры и знак !. Не менее 6 символов. </p>
 </div>
 
 <?php $form = ActiveForm::begin(['id' => 'login-form']); ?>
@@ -52,7 +60,14 @@ $labelOptions = ['class' => 'form-label card-title'];
                     ],
                 ])->passwordInput()->label('Пароль', $labelOptions) ?>
             </div>
+            <div class="mb-3">
+                <?= $form->field($model, 'role')->dropDownList([
+                    'admin' => 'Администраор',
+                    'user' => 'Сотрудник'])
+                    ->label('Роль', $labelOptions) ?>
+            </div>
         </div>
+
         <div class="d-grid gap-2">
             <?= Html::submitButton(
                 'Зарегистрироваться',
@@ -62,7 +77,6 @@ $labelOptions = ['class' => 'form-label card-title'];
                 ],
             ) ?>
         </div>
-        <?= Html::a(Yii::t('app', 'Страница авторизации'), ['login'], ['class' => 'btn admin-panel px-0']) ?>
     </div>
 </div>
 

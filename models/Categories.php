@@ -30,7 +30,7 @@ class Categories extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['name'], 'required'],
+            [['name'], 'required', 'message' => 'Обязательное поле'],
             [['name'], 'string', 'max' => 255],
         ];
     }
