@@ -53,7 +53,6 @@ $labelOptions = ['class' => 'form-label card-title'];
                 ],
             ) ?>
         </div>
-        <?= Html::a(Yii::t('app', 'Страница регистрации'), ['register'], ['class' => 'btn admin-panel px-0']) ?>
     </div>
 </div>
 
