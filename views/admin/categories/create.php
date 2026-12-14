@@ -18,7 +18,7 @@ $labelOptions = ['class' => 'form-label card-title'];
     <?= $form->field($model, 'name')->textInput(['maxlength' => true])->label('Название', $labelOptions) ?>
 
     <div class="form-group mt-3">
-        <?= Html::submitButton(Yii::t('app', 'Создать'), ['class' => 'btn btn-module']) ?>
+        <?= Html::submitButton(Yii::t('app', 'Создать категорию'), ['class' => 'btn btn-module']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

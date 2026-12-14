@@ -25,13 +25,13 @@ $labelOptions = ['class' => 'form-label card-title'];
 
     <div class="mb-3">
         <?= $form->field($model, 'role')->dropDownList([
-            'admin' => 'Администраор',
+            'admin' => 'Администратор',
             'user' => 'Сотрудник'])
             ->label('Роль', $labelOptions) ?>
     </div>
 
     <div class="form-group mt-3">
-        <?= Html::submitButton(Yii::t('app', 'Сохранить модуль'), ['class' => 'btn btn-module']) ?>
+        <?= Html::submitButton(Yii::t('app', 'Сохранить пользователя'), ['class' => 'btn btn-module']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

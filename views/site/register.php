@@ -62,7 +62,7 @@ $labelOptions = ['class' => 'form-label card-title'];
             </div>
             <div class="mb-3">
                 <?= $form->field($model, 'role')->dropDownList([
-                    'admin' => 'Администраор',
+                    'admin' => 'Администратор',
                     'user' => 'Сотрудник'])
                     ->label('Роль', $labelOptions) ?>
             </div>
